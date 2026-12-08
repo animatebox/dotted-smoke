@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dotted Smoke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.55);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        height: 100%;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        height: 100%;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--page-muted);
+        pointer-events: none;
+      }
+
+      .title {
+        position: fixed;
+        left: 1.5rem;
+        bottom: 1.5rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--page-muted);
+        pointer-events: none;
+      }
+
+      #stage {
+        width: 100%;
+        height: 100%;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Ambient field</p>
+    <p class="title">Dotted Smoke</p>
+    <div id="stage"></div>
+
+    <script src="./dotted-smoke.js"></script>
+    <script>
+      createDottedSmoke("#stage", {
+        color: "#ffffff",
+        opacity: 0.18,
+        dotSpacing: 4,
+        smokeSize: 340,
+        speed: 1,
+        resolutionScale: 0.5,
+        background: "#0b0b0c",
+      });
+    </script>
+  </body>
+</html>

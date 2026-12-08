@@ -1,0 +1,31 @@
+/**
+ * AnimateBox.dev — Dotted Smoke
+ * https://animatebox.dev
+ *
+ * Canvas fills the host. Theme via --ab-ds-* or factory options.
+ */
+
+.ab-dotted-smoke {
+  --ab-ds-bg: #0b0b0c;
+  --ab-ds-opacity: 0.16;
+
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ab-ds-bg);
+  font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.ab-dotted-smoke__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: var(--ab-ds-opacity);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
